@@ -15,10 +15,14 @@ Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based
 
 ## Debugging deployment
 
-**The CodeDeploy agent needs to be running on the host.** This hasn't yet been automated. See instructions here:
-https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
+**The CodeDeploy agent needs to be running on the host.** This hasn't yet been automated. [You need to install and start it manually.][install-codedeploy-agent]
 
-**CodeDeploy agent requires the right permissions on the instance.** This hasn't yet been automated. See instructions here:
-https://docs.aws.amazon.com/codedeploy/latest/userguide/getting-started-create-iam-instance-profile.html#getting-started-create-iam-instance-profile-console
+[install-codedeploy-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
+
+**CodeDeploy agent requires the right permissions on the instance.** To do this, [create an IAM instance profile][iam-instance-profile-for-codedeploy] and [set it when you create the SpotFleet][create-spot-fleet].
+
+[iam-instance-profile-for-codedeploy]: https://docs.aws.amazon.com/codedeploy/latest/userguide/getting-started-create-iam-instance-profile.html#getting-started-create-iam-instance-profile-console
+
+[create-spot-fleet]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-requests.html#create-spot-fleet
 
 **CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
