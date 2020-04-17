@@ -1,0 +1,19 @@
+These are notes around the author's implementation of this bot. It's a living document meant to be updated as things get learned.
+
+## Deployment infrastructure
+
+Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based on cheapest instance pool
+
+**Quicklinks**
+
+- CodeBuild: https://us-east-2.console.aws.amazon.com/codesuite/codebuild/projects/rhobot?region=us-east-2
+- CodeDeploy: https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/applications/rhobot?region=us-east-2
+- CodePipeline: https://us-east-2.console.aws.amazon.com/codesuite/codepipeline/pipelines/rhobot/view?region=us-east-2
+- ECR registry: https://us-east-2.console.aws.amazon.com/ecr/repositories/rhobot/?region=us-east-2
+- Spot: https://us-east-2.console.aws.amazon.com/ec2sp/v1/spot/home?region=us-east-2#
+- Instances: https://us-east-2.console.aws.amazon.com/ec2/v2/home?region=us-east-2#Instances:
+
+## Debugging deployment
+
+ - The CodeDeploy agent needs to be running on the host. This hasn't yet been automated. See instructions here:
+   https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
