@@ -18,4 +18,7 @@ Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based
 **The CodeDeploy agent needs to be running on the host.** This hasn't yet been automated. See instructions here:
 https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
 
+**CodeDeploy agent requires the right permissions on the instance.** This hasn't yet been automated. See instructions here:
+https://docs.aws.amazon.com/codedeploy/latest/userguide/getting-started-create-iam-instance-profile.html#getting-started-create-iam-instance-profile-console
+
 **CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
