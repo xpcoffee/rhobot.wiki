@@ -12,6 +12,7 @@ Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based
 - ECR registry: https://us-east-2.console.aws.amazon.com/ecr/repositories/rhobot/?region=us-east-2
 - Spot: https://us-east-2.console.aws.amazon.com/ec2sp/v1/spot/home?region=us-east-2#
 - Instances: https://us-east-2.console.aws.amazon.com/ec2/v2/home?region=us-east-2#Instances:
+- Discord application: https://discordapp.com/developers/applications/693789340450553877/bot
 
 ## Debugging deployment
 
