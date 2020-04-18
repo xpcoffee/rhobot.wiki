@@ -22,6 +22,10 @@ Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based
 
 [install-codedeploy-agent]: https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
 
+**Deployment fails due to docker missing.** Docker needs to be installed on the instance. This isn't automated yet. [You need to do it manually][setup-docker-ec2].
+
+[setup-docker-ec2]: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
+
 ## Lessons learned
 
 **CodeDeploy agent requires the right permissions on the instance.** To do this, [create an IAM instance profile][iam-instance-profile-for-codedeploy] and [set it when you create the SpotFleet][create-spot-fleet].
