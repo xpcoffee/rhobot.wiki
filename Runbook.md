@@ -2,8 +2,6 @@ These are notes around the author's implementation of this bot. It's a living do
 
 ## Deployment infrastructure
 
-Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based on cheapest instance pool
-
 **Quicklinks**
 
 - CodeBuild: https://us-east-2.console.aws.amazon.com/codesuite/codebuild/projects/rhobot?region=us-east-2
@@ -15,6 +13,10 @@ Github -> AWS CodeBuild -> AWS CodeDeploy -> SpotFleet of t3.nano/t3a.nano based
 - Discord application: https://discordapp.com/developers/applications/693789340450553877/bot
 - Steam API key: https://steamcommunity.com/dev/apikey
 - BattleNet client: https://develop.battle.net/access/clients/9b2314b3a0454bdf93febe921856f6a6
+
+**Deployment diagram**
+
+![](https://github.com/xpcoffee/rhobot/wiki/assets/rhobot-deployment-diagram.svg)
 
 ## Debugging deployment
 
