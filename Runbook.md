@@ -13,6 +13,7 @@ These are notes around the author's implementation of this bot. It's a living do
 - Discord application: https://discordapp.com/developers/applications/693789340450553877/bot
 - Steam API key: https://steamcommunity.com/dev/apikey
 - BattleNet client: https://develop.battle.net/access/clients/9b2314b3a0454bdf93febe921856f6a6
+- DynamoDB table: https://af-south-1.console.aws.amazon.com/dynamodb/home?region=af-south-1#tables:selected=rhobot;tab=overview
 
 **Deployment diagram**
 
