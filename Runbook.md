@@ -32,6 +32,18 @@ These are notes around the author's implementation of this bot. It's a living do
 
 [setup-docker-ec2]: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html
 
+**Deployment fails due to insufficient space on host.** This is usually due to docker images taking up too much space. Confirm this with:
+```bash
+# progressively replace / with the directory that uses the most space to find primary culprits
+sudo du / -cBM --max-depth=1 2> >(grep -v 'Permission denied') | sort -na
+```
+If digging leads to `/var/lib/docker/overlay2/`, prune older images using the following command:
+```bash
+# may need to be sudo - try without it first
+docker system prune -a
+```
+If you get a bunch of GB back, try the deployment again.
+
 ## Lessons learned
 
 **CodeDeploy agent requires the right permissions on the instance.** To do this, [create an IAM instance profile][iam-instance-profile-for-codedeploy] and [set it when you create the SpotFleet][create-spot-fleet].
