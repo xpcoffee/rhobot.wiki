@@ -21,8 +21,9 @@ These are notes around the author's implementation of this bot. It's a living do
 
 ## Debugging deployment
 
-**CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
+**You can often find an issue via the console:** https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
 
+**CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
 
 **Deployment fails with all stages skipped.** CodeDeploy agent isn't running on the instance. Setting it up hasn't yet been automated. [You need to install and start it manually.][install-codedeploy-agent]
 
@@ -46,13 +47,17 @@ If you get a bunch of GB back, try the deployment again.
 
 ## Standing up a new instance
 
+Sometimes the EC2 instance gets terminated (Spot prices fluctuate; the hardware needs to be retired; things go wrong) and it is necessary to spin up a new one. Follow this rough guide to get this done.
+
+
+
 > TODO: automate this
 
 1. Launch an EC2 instance with tag: `Name=rhobot` (use spot for better prices)
 1. Log onto the EC2 instance
 1. Install the CodeDeploy agent https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
 1. Install Docker https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html (you may need to relog onto the instance after adding ec2-user to Docker permissions)
-
+1. Restart the CodeDeploy deployment. https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
 
 ## Lessons learned
 
