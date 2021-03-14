@@ -44,6 +44,16 @@ docker system prune -a
 ```
 If you get a bunch of GB back, try the deployment again.
 
+## Standing up a new instance
+
+> TODO: automate this
+
+1. Launch an EC2 instance with tag: `Name=rhobot` (use spot for better prices)
+1. Log onto the EC2 instance
+1. Install the CodeDeploy agent https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
+1. Install Docker https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html (you may need to relog onto the instance after adding ec2-user to Docker permissions)
+
+
 ## Lessons learned
 
 **CodeDeploy agent requires the right permissions on the instance.** To do this, [create an IAM instance profile][iam-instance-profile-for-codedeploy] and [set it when you create the SpotFleet][create-spot-fleet].
