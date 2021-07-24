@@ -49,15 +49,14 @@ If you get a bunch of GB back, try the deployment again.
 
 Sometimes the EC2 instance gets terminated (Spot prices fluctuate; the hardware needs to be retired; things go wrong) and it is necessary to spin up a new one. Follow this rough guide to get this done.
 
-
-
 > TODO: automate this
 
-1. Launch an EC2 instance with tag: `Name=rhobot` (use spot for better prices)
+1. Launch an EC2 instance with tag: `stack=rhobot` (use spot for better prices)
 1. Log onto the EC2 instance
 1. Install the CodeDeploy agent https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
 1. Install Docker https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html (you may need to relog onto the instance after adding ec2-user to Docker permissions)
 1. Restart the CodeDeploy deployment. https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
+1. Ensure the EC2 instance security group allows ingress for InstanceConnect. See also [the EC2 Instance Connect setup guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-set-up.html?icmpid=docs_ec2_console#ec2-instance-connect-setup-security-group).
 
 ## Lessons learned
 
