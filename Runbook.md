@@ -1,4 +1,4 @@
-These are notes around the author's implementation of this bot. It's a living document meant to be updated as things get learned.
+These are notes around the author's implementation of this bot. It's a living document meant to be updated as things get learned. The references to the resources in this doc are in the author's AWS account; substitute them accordingly for other accounts.
 
 ## Deployment infrastructure
 
@@ -19,11 +19,19 @@ These are notes around the author's implementation of this bot. It's a living do
 
 ![](https://github.com/xpcoffee/rhobot/wiki/assets/rhobot-deployment-diagram.svg)
 
+## Agents on the host
+
+**CodeDeploy** - this is set up by [AWS Systems Manager Distributor](https://us-east-2.console.aws.amazon.com/systems-manager/state-manager/6a43647e-655d-47b7-aa6b-58aa0c762c05/description)
+
+**Docker** - this is set up in the EC2 instance UserData script defined in [this launch template][launch-template].
+
 ## Debugging deployment
 
-**You can often find an issue via the console:** https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
+**You can often find an issue via the CodeDeploy management console:** https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
 
-**CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
+**You can find logs on the instance.** Use InstanceConnect in the EC2 management console to jump onto the instance.
+ - **UserData execution logs** can be found on the instance at `/var/log/user-data.log`.
+ - **CodeDeploy logs** on the instance can be found at `/var/log/aws/codedeploy-agent/codedeploy-agent.log`
 
 **Deployment fails with all stages skipped.** CodeDeploy agent isn't running on the instance. Setting it up hasn't yet been automated. [You need to install and start it manually.][install-codedeploy-agent]
 
@@ -45,18 +53,56 @@ docker system prune -a
 ```
 If you get a bunch of GB back, try the deployment again.
 
-## Standing up a new instance
+## Creating a new EC2 Spot fleet request
 
-Sometimes the EC2 instance gets terminated (Spot prices fluctuate; the hardware needs to be retired; things go wrong) and it is necessary to spin up a new one. Follow this rough guide to get this done.
+The bot runs on an EC2 instance that is requested using Spot to reduce the running cost. This is done using a Spot instance request. The following describes the configuration of the spot instance request. This is necessary in the event we want to run another bot or update the hardware configuration (Spot requests can't be modified, they have to be recreated).
 
-> TODO: automate this
+1. Navigate to the [new spot request](https://us-east-2.console.aws.amazon.com/ec2sp/v2/home?region=us-east-2#/spot/launch) screen.
+1. Select the latest version of [this launch template][launch-template]
+1. Select to **maintain capacity** at 1 instance.
+1. Set stop behaviour to `terminate`
+1. Under **Fleet request settings**: ensure the Allocation strategy is set to **lowest price**
 
-1. Launch an EC2 instance with tag: `stack=rhobot` (use spot for better prices)
-1. Log onto the EC2 instance
-1. Install the CodeDeploy agent https://docs.aws.amazon.com/codedeploy/latest/userguide/codedeploy-agent-operations-install-linux.html
-1. Install Docker https://docs.aws.amazon.com/AmazonECS/latest/developerguide/docker-basics.html (you may need to relog onto the instance after adding ec2-user to Docker permissions)
+## Manually setting up an EC2 instance to host the bot (shouldn't be needed; use automation instead)
+
+Use this guide to create a new EC2 Spot instance request
+
+1. Launch an instance from [this launch template][launch-template].
 1. Restart the CodeDeploy deployment. https://us-east-2.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-2&deployments-meta=eyJmIjp7InRleHQiOiIifSwicyI6e30sIm4iOjUwLCJpIjowfQ
 1. Ensure the EC2 instance security group allows ingress for InstanceConnect. See also [the EC2 Instance Connect setup guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-connect-set-up.html?icmpid=docs_ec2_console#ec2-instance-connect-setup-security-group).
+
+## EC2 launch template contents
+
+We use the following:
+
+ - Amazon Linux image (`ami-0d8d212151031f51c` at the time of writing)
+ - t3.nano instance type (cheapest)
+ - an [IAM instance profile][iam-instance-profile-for-codedeploy] that allows CodeDeploy
+ - instance tag `key: stack` and `value: rhobot` (this is used to target the instance in CodeDeploy)
+ - a userdata script to install and start docker
+
+```bash
+#!/bin/bash -xe
+exec > >(tee /var/log/user-data.log|logger -s 2>/dev/console) 2>&1
+
+echo "[bootstrap] Refreshing yum"
+yum -y update
+sudo yum install -y jq
+
+REGION=$(curl -s 169.254.169.254/latest/dynamic/instance-identity/document | jq -r ".region")
+echo "[bootstrap] Detected region ${REGION}"
+
+## CodeDeploy agent is set up by AWS SSM Distributor
+
+## Docker Bootstrap ##
+echo "[docker] Installing dependencies"
+yes | sudo amazon-linux-extras install docker
+echo "[docker] Starting docker service"
+sudo service docker start
+echo "[docker] Adding ec2-user permissions"
+sudo usermod -a -G docker ec2-user
+echo "[docker] Done"
+```
 
 ## Lessons learned
 
@@ -64,3 +110,5 @@ Sometimes the EC2 instance gets terminated (Spot prices fluctuate; the hardware 
 
 [iam-instance-profile-for-codedeploy]: https://docs.aws.amazon.com/codedeploy/latest/userguide/getting-started-create-iam-instance-profile.html#getting-started-create-iam-instance-profile-console
 [create-spot-fleet]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-fleet-requests.html#create-spot-fleet
+
+[launch-template]: https://us-east-2.console.aws.amazon.com/ec2/v2/home?region=us-east-2#LaunchTemplateDetails:launchTemplateId=lt-095280f913f4b490c
