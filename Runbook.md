@@ -21,7 +21,7 @@ These are notes around the author's implementation of this bot. It's a living do
 
 ## Agents on the host
 
-**CodeDeploy** - this is set up by [AWS Systems Manager Distributor](https://us-east-2.console.aws.amazon.com/systems-manager/state-manager/6a43647e-655d-47b7-aa6b-58aa0c762c05/description)
+**CodeDeploy** - this is set up by [AWS Systems Manager Distributor](https://us-east-2.console.aws.amazon.com/systems-manager/state-manager/6a43647e-655d-47b7-aa6b-58aa0c762c05/description).
 
 **Docker** - this is set up in the EC2 instance UserData script defined in [this launch template][launch-template].
 
